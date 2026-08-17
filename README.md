@@ -136,9 +136,9 @@ Phone layouts remain untouched below the threshold.
 ## Building
 
 1. Open the repository root folder in Android Studio (Narwhal or newer) and let it
-   sync. If you build from the CLI, run `gradle wrapper` once (the wrapper
-   `.jar` is not committed) and then `./gradlew :app:assembleGmsDebug` (Play
-   flavor) or `./gradlew :app:assembleFossDebug` (F-Droid/IzzyOnDroid/Obtainium
+   sync. From the CLI (the Gradle wrapper is committed), run
+   `./gradlew :app:assembleGmsDebug` (Play flavor) or
+   `./gradlew :app:assembleFossDebug` (F-Droid/IzzyOnDroid/Obtainium
    flavor — no Google dependencies at all, see "Product flavors" in `CLAUDE.md`).
 2. No secrets needed to build or run the core app — OAuth app registration
    happens dynamically against the instance you enter at login (redirect
@@ -181,8 +181,11 @@ See the "Product flavors" section in `CLAUDE.md` for the implementation.
 ## Contributing
 
 Issues and pull requests are welcome. There's no automated test suite yet, so
-please check that `./gradlew build` succeeds and exercise the change on-device
-before opening a PR.
+please check that `./gradlew lint lintGmsDebug assembleDebug` succeeds and
+exercise the change on-device before opening a PR. Every PR must pass the
+`build-pr` CI check (the same lint plus debug build); see
+[.github/workflows/README.md](.github/workflows/README.md) for what CI runs
+and how to reproduce it locally.
 
 ## License
 

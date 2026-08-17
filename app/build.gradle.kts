@@ -118,6 +118,14 @@ dependencies {
     "gmsImplementation"(libs.play.app.update)
     "gmsImplementation"(libs.play.app.update.ktx)
 
+    // Lint's Instantiatable check needs the classes behind the components declared in
+    // app/src/{gms,foss}/AndroidManifest.xml on :app's own compile classpath;
+    // feature:notifications declares them as implementation, which does not leak here.
+    // Without these, lint*Debug and lintVital*Release fail with a false positive.
+    "gmsImplementation"(platform(libs.firebase.bom))
+    "gmsImplementation"(libs.firebase.messaging)
+    "fossImplementation"(libs.unifiedpush.connector)
+
     debugImplementation(libs.compose.ui.tooling)
 
 }

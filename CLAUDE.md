@@ -356,9 +356,11 @@ implementations.
 
 To cut a release: `./gradlew :app:bundleGmsRelease` (the AAB uploaded to Play) and
 `./gradlew :app:assembleFossRelease` (the APK for F-Droid/IzzyOnDroid/a GitHub Release Obtainium
-tracks) against the same tag. There's no CI in this repo, so make a habit of running
-`:app:assembleFossRelease` once before each release with `google-services.json`/
-`secrets.properties` removed, to catch a Google import that leaked into shared code.
+tracks) against the same tag. CI (`.github/workflows/`, see its README) builds
+both flavors on every PR and master push on a clean runner with no
+`google-services.json`/`secrets.properties`, which catches a Google import that
+leaked into shared code; still run `:app:assembleFossRelease` locally once before
+each release since CI builds debug variants only.
 
 ### Navigation
 
